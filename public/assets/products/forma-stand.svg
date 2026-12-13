@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-label="Forma Anodized Laptop Stand">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f2ed"/>
+      <stop offset="100%" stop-color="#e8e4db"/>
+    </linearGradient>
+    <linearGradient id="aluTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5e3de"/>
+      <stop offset="50%" stop-color="#cbc8c0"/>
+      <stop offset="100%" stop-color="#b1ada4"/>
+    </linearGradient>
+    <linearGradient id="aluSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9e9a92"/>
+      <stop offset="100%" stop-color="#7c7870"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <ellipse cx="305" cy="364" rx="185" ry="22" fill="url(#shadow)"/>
+  <!-- Base plate -->
+  <polygon points="150,350 430,350 468,318 190,318" fill="url(#aluSide)"/>
+  <polygon points="150,342 430,342 468,312 190,312" fill="url(#aluTop)"/>
+  <!-- Rear curved spine -->
+  <path d="M 380 318 C 430 318, 452 245, 422 186 L 444 176 C 482 248, 456 326, 400 326 Z" fill="url(#aluSide)"/>
+  <!-- Top angled laptop deck -->
+  <polygon points="142,248 418,176 462,216 186,288" fill="url(#aluTop)" stroke="#a39f97" stroke-width="1.5"/>
+  <!-- Front lip -->
+  <path d="M 142 248 L 186 288 L 194 278 L 154 242 Z" fill="#2c2b29"/>
+  <!-- Silicone anti-slip strips -->
+  <line x1="204" y1="252" x2="394" y2="202" stroke="#2c2b29" stroke-width="6" stroke-linecap="round"/>
+  <line x1="226" y1="268" x2="416" y2="218" stroke="#2c2b29" stroke-width="6" stroke-linecap="round"/>
+  <!-- Airflow cutout -->
+  <polygon points="274,234 344,216 362,232 292,250" fill="#e9e5dc" stroke="#a39f97" stroke-width="1"/>
+  <!-- Subtle warm brand mark -->
+  <circle cx="424" cy="328" r="4" fill="#b84a27"/>
+</svg>

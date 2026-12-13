@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details — Kova Goods</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="page-section">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Shop</a>
+          <span>/</span>
+          <a id="crumb-category" href="/">Category</a>
+          <span>/</span>
+          <span id="crumb-name">Loading...</span>
+        </nav>
+
+        <div id="product-detail-root">
+          <div class="skeleton-card" style="height:440px;"></div>
+        </div>
+
+        <section id="related-section" class="related-section" style="display:none;">
+          <h2 class="section-heading">You may also like</h2>
+          <div id="related-grid" class="product-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/product.js"></script>
+  </body>
+</html>

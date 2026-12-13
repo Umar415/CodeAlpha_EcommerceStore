@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-label="Nomad Waxed Canvas Pack">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f2ed"/>
+      <stop offset="100%" stop-color="#e8e4db"/>
+    </linearGradient>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#47544a"/>
+      <stop offset="100%" stop-color="#2e3830"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#536257"/>
+      <stop offset="100%" stop-color="#3b473e"/>
+    </linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9e623d"/>
+      <stop offset="100%" stop-color="#6e4125"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <ellipse cx="300" cy="404" rx="145" ry="20" fill="url(#shadow)"/>
+  <!-- Top carry handle -->
+  <path d="M 262 114 C 262 82, 338 82, 338 114" fill="none" stroke="url(#leather)" stroke-width="14" stroke-linecap="round"/>
+  <!-- Side pockets -->
+  <rect x="166" y="254" width="32" height="122" rx="12" fill="#2a332c"/>
+  <rect x="402" y="254" width="32" height="122" rx="12" fill="#2a332c"/>
+  <!-- Main pack silhouette -->
+  <rect x="184" y="108" width="232" height="288" rx="34" fill="url(#canvas)"/>
+  <!-- Front lower zip pocket -->
+  <rect x="206" y="268" width="188" height="108" rx="16" fill="#3a453c" stroke="#28312a" stroke-width="2"/>
+  <line x1="216" y1="292" x2="384" y2="292" stroke="#1e241f" stroke-width="4" stroke-linecap="round"/>
+  <!-- Top flap -->
+  <path d="M 184 146 C 184 114, 210 108, 240 108 L 360 108 C 390 108, 416 114, 416 146 L 416 218 C 416 236, 400 246, 382 246 L 218 246 C 200 246, 184 236, 184 218 Z" fill="url(#flap)"/>
+  <!-- Dual leather compression straps & aluminum G-hooks -->
+  <rect x="234" y="128" width="20" height="162" rx="4" fill="url(#leather)"/>
+  <rect x="346" y="128" width="20" height="162" rx="4" fill="url(#leather)"/>
+  <rect x="231" y="234" width="26" height="18" rx="4" fill="#c7c3ba" stroke="#262523" stroke-width="1.5"/>
+  <rect x="343" y="234" width="26" height="18" rx="4" fill="#c7c3ba" stroke="#262523" stroke-width="1.5"/>
+  <!-- Embossed leather patch -->
+  <rect x="282" y="196" width="36" height="24" rx="4" fill="url(#leather)"/>
+</svg>

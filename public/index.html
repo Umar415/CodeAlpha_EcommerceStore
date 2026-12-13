@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kova Goods — Curated Hardware &amp; Workspace Store</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">Industrial Hardware &amp; Everyday Objects</div>
+            <h1>Tools built for quiet, focused work.</h1>
+            <p>
+              Thoughtfully machined audio gear, workspace essentials, lighting, and carry goods —
+              stocked and ready to ship with free delivery over $120.
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-value" id="stat-catalog-count">10</div>
+              <div class="hero-stat-label">Curated products</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">$120+</div>
+              <div class="hero-stat-label">Free shipping</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">4.8&#9733;</div>
+              <div class="hero-stat-label">Avg customer rating</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section">
+        <div class="container">
+          <div class="toolbar">
+            <div id="category-pills" class="category-pills" role="tablist" aria-label="Categories">
+              <button type="button" class="pill active" data-category="All">All products</button>
+            </div>
+            <div class="toolbar-controls">
+              <div class="search-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  id="search-input"
+                  class="input"
+                  type="search"
+                  placeholder="Search products..."
+                  aria-label="Search products"
+                />
+              </div>
+              <select id="sort-select" class="select" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating_desc">Highest Rated</option>
+                <option value="name_asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="results-meta">
+            <span id="results-count">Loading catalog...</span>
+            <button type="button" id="clear-filters" class="btn btn-ghost btn-sm" style="display:none;">
+              Reset filters
+            </button>
+          </div>
+
+          <div id="product-grid" class="product-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/store.js"></script>
+  </body>
+</html>

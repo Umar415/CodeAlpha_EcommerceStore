@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-label="Helios Matte Desk Lamp">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f2ed"/>
+      <stop offset="100%" stop-color="#e8e4db"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cc5d38"/>
+      <stop offset="100%" stop-color="#9e3d1e"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e2bf7f"/>
+      <stop offset="100%" stop-color="#a58040"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="15%" r="70%">
+      <stop offset="0%" stop-color="#ffdfa0" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ffdfa0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <!-- Soft warm light cone -->
+  <polygon points="274,196 426,196 485,390 215,390" fill="url(#glow)"/>
+  <ellipse cx="268" cy="398" rx="120" ry="18" fill="url(#shadow)"/>
+  <!-- Weighted base -->
+  <ellipse cx="250" cy="390" rx="84" ry="16" fill="#1e1d1c"/>
+  <rect x="166" y="376" width="168" height="14" rx="6" fill="#2c2b29"/>
+  <!-- Brass dimmer knob on base -->
+  <circle cx="294" cy="382" r="10" fill="url(#brass)"/>
+  <!-- Articulated arm -->
+  <line x1="226" y1="376" x2="178" y2="232" stroke="#242321" stroke-width="11" stroke-linecap="round"/>
+  <line x1="178" y1="232" x2="318" y2="132" stroke="#242321" stroke-width="10" stroke-linecap="round"/>
+  <!-- Brass joints -->
+  <circle cx="178" cy="232" r="11" fill="url(#brass)"/>
+  <circle cx="318" cy="132" r="9" fill="url(#brass)"/>
+  <!-- Lamp shade -->
+  <path d="M 318 132 L 350 132 C 396 132, 428 164, 434 202 L 266 202 C 272 164, 304 132, 318 132 Z" fill="url(#shade)"/>
+  <ellipse cx="350" cy="202" rx="84" ry="11" fill="#fff3d6"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-label="Pulse Field Portable Speaker">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f2ed"/>
+      <stop offset="100%" stop-color="#e8e4db"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8d6d0"/>
+      <stop offset="50%" stop-color="#c3c0b8"/>
+      <stop offset="100%" stop-color="#a8a49c"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grille" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.2" fill="#2b2a28"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <ellipse cx="300" cy="356" rx="195" ry="20" fill="url(#shadow)"/>
+  <!-- Top handle strap -->
+  <rect x="448" y="136" width="24" height="36" rx="12" fill="none" stroke="#b84a27" stroke-width="7"/>
+  <!-- Top control buttons -->
+  <rect x="170" y="150" width="28" height="8" rx="3" fill="#2a2927"/>
+  <rect x="208" y="150" width="28" height="8" rx="3" fill="#2a2927"/>
+  <rect x="246" y="150" width="28" height="8" rx="3" fill="#b84a27"/>
+  <!-- Main body -->
+  <rect x="120" y="158" width="360" height="190" rx="22" fill="url(#chassis)" stroke="#9a968e" stroke-width="2"/>
+  <!-- Recessed face -->
+  <rect x="136" y="174" width="328" height="158" rx="14" fill="#e4e1da"/>
+  <!-- Left speaker grille -->
+  <rect x="152" y="190" width="196" height="126" rx="10" fill="url(#grille)"/>
+  <!-- Right rotary control panel -->
+  <circle cx="404" cy="240" r="36" fill="#242321"/>
+  <circle cx="404" cy="240" r="28" fill="#353431" stroke="#4a4844" stroke-width="2"/>
+  <line x1="404" y1="240" x2="420" y2="224" stroke="#b84a27" stroke-width="4" stroke-linecap="round"/>
+  <!-- Status LEDs -->
+  <circle cx="386" cy="298" r="3.5" fill="#1e5c42"/>
+  <circle cx="404" cy="298" r="3.5" fill="#8f8b82"/>
+  <circle cx="422" cy="298" r="3.5" fill="#8f8b82"/>
+  <!-- Rubber feet -->
+  <rect x="152" y="346" width="44" height="7" rx="3" fill="#2b2a28"/>
+  <rect x="404" y="346" width="44" height="7" rx="3" fill="#2b2a28"/>
+</svg>

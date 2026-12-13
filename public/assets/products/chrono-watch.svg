@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-label="Chrono Minimal Field Watch">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f2ed"/>
+      <stop offset="100%" stop-color="#e8e4db"/>
+    </linearGradient>
+    <linearGradient id="strap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c4b2b"/>
+      <stop offset="50%" stop-color="#9e623c"/>
+      <stop offset="100%" stop-color="#6b3e22"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e4e2dc"/>
+      <stop offset="50%" stop-color="#b5b1a8"/>
+      <stop offset="100%" stop-color="#848078"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <ellipse cx="300" cy="416" rx="95" ry="16" fill="url(#shadow)"/>
+  <!-- Leather watch straps -->
+  <rect x="256" y="48" width="88" height="128" rx="14" fill="url(#strap)"/>
+  <rect x="256" y="304" width="88" height="128" rx="14" fill="url(#strap)"/>
+  <!-- Stitching detail -->
+  <line x1="268" y1="62" x2="268" y2="152" stroke="#c89670" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="332" y1="62" x2="332" y2="152" stroke="#c89670" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="268" y1="328" x2="268" y2="418" stroke="#c89670" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="332" y1="328" x2="332" y2="418" stroke="#c89670" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- Lugs -->
+  <rect x="242" y="138" width="22" height="36" rx="5" fill="url(#steel)"/>
+  <rect x="336" y="138" width="22" height="36" rx="5" fill="url(#steel)"/>
+  <rect x="242" y="306" width="22" height="36" rx="5" fill="url(#steel)"/>
+  <rect x="336" y="306" width="22" height="36" rx="5" fill="url(#steel)"/>
+  <!-- Crown -->
+  <rect x="394" y="226" width="16" height="28" rx="5" fill="url(#steel)"/>
+  <!-- Watch bezel & dial -->
+  <circle cx="300" cy="240" r="100" fill="url(#steel)" stroke="#8c887f" stroke-width="2"/>
+  <circle cx="300" cy="240" r="88" fill="#f7f4ec"/>
+  <!-- Hour indices -->
+  <g stroke="#222120" stroke-linecap="round">
+    <line x1="300" y1="164" x2="300" y2="178" stroke-width="4"/>
+    <line x1="300" y1="302" x2="300" y2="316" stroke-width="4"/>
+    <line x1="224" y1="240" x2="238" y2="240" stroke-width="4"/>
+    <line x1="362" y1="240" x2="376" y2="240" stroke-width="4"/>
+    <line x1="338" y1="174" x2="332" y2="184" stroke-width="2.5"/>
+    <line x1="366" y1="202" x2="356" y2="208" stroke-width="2.5"/>
+    <line x1="366" y1="278" x2="356" y2="272" stroke-width="2.5"/>
+    <line x1="338" y1="306" x2="332" y2="296" stroke-width="2.5"/>
+    <line x1="262" y1="306" x2="268" y2="296" stroke-width="2.5"/>
+    <line x1="234" y1="278" x2="244" y2="272" stroke-width="2.5"/>
+    <line x1="234" y1="202" x2="244" y2="208" stroke-width="2.5"/>
+    <line x1="262" y1="174" x2="268" y2="184" stroke-width="2.5"/>
+  </g>
+  <!-- Brand text -->
+  <text x="300" y="210" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#2c2b29">KOVA</text>
+  <!-- Date window -->
+  <rect x="334" y="232" width="20" height="16" rx="2" fill="#e8e4db" stroke="#c7c2b7"/>
+  <text x="344" y="244" text-anchor="middle" font-family="monospace" font-size="10" fill="#222">14</text>
+  <!-- Watch hands (10:10) -->
+  <line x1="300" y1="240" x2="262" y2="208" stroke="#181817" stroke-width="6" stroke-linecap="round"/>
+  <line x1="300" y1="240" x2="346" y2="196" stroke="#181817" stroke-width="4" stroke-linecap="round"/>
+  <line x1="300" y1="254" x2="300" y2="174" stroke="#b84a27" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="300" cy="240" r="6" fill="#b84a27"/>
+</svg>

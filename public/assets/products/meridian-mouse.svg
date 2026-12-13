@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-label="Meridian Wireless Mouse">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f2ed"/>
+      <stop offset="100%" stop-color="#e8e4db"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a3936"/>
+      <stop offset="55%" stop-color="#222120"/>
+      <stop offset="100%" stop-color="#141413"/>
+    </linearGradient>
+    <linearGradient id="wheel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3e0d8"/>
+      <stop offset="50%" stop-color="#9e9a92"/>
+      <stop offset="100%" stop-color="#5d5a54"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <ellipse cx="305" cy="382" rx="108" ry="22" fill="url(#shadow)"/>
+  <!-- Mouse shell -->
+  <path d="M 300 94 C 362 94, 396 146, 394 232 C 392 318, 360 374, 300 374 C 240 374, 206 318, 206 232 C 206 146, 238 94, 300 94 Z" fill="url(#body)"/>
+  <!-- Sculpted thumb rest curve -->
+  <path d="M 210 215 C 194 236, 194 282, 214 304" fill="none" stroke="#181716" stroke-width="14" stroke-linecap="round"/>
+  <!-- Left/Right button seam -->
+  <line x1="300" y1="96" x2="300" y2="212" stroke="#111110" stroke-width="3"/>
+  <path d="M 210 202 Q 300 222 390 202" fill="none" stroke="#151514" stroke-width="2.5"/>
+  <!-- Scroll wheel recess -->
+  <rect x="290" y="132" width="20" height="46" rx="10" fill="#0f0f0e"/>
+  <rect x="293" y="136" width="14" height="38" rx="7" fill="url(#wheel)"/>
+  <!-- DPI indicator dot -->
+  <circle cx="300" cy="192" r="3.5" fill="#b84a27"/>
+  <!-- Subtle palm highlight -->
+  <path d="M 248 272 C 266 320, 334 320, 352 272" fill="none" stroke="#3c3b38" stroke-width="2" stroke-linecap="round"/>
+</svg>
