@@ -1,10 +1,12 @@
 (function () {
   const {
+    ICONS,
     injectChrome,
     apiRequest,
     addToCart,
     showToast,
     formatCurrency,
+    formatCatalogIndex,
     renderStockBadge,
     renderProductCard,
     bindQuickAddButtons,
@@ -25,9 +27,9 @@
   if (!productId) {
     root.innerHTML = `
       <div class="empty-state">
-        <h2>No product specified</h2>
-        <p>Browse our catalog to explore available hardware and workspace goods.</p>
-        <a href="/" class="btn btn-primary">Return to shop</a>
+        <h2>No object selected</h2>
+        <p>Return to the catalog to inspect available hardware</p>
+        <a href="/" class="btn btn-primary">Return to catalog</a>
       </div>
     `;
     return;
@@ -62,15 +64,16 @@
             <img src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.name)}" />
           </div>
           <div class="detail-info">
-            <div class="detail-category">${escapeHtml(product.category)}</div>
+            <div class="detail-meta-bar">
+              <span class="catalog-index">${formatCatalogIndex(product.id)}</span>
+              <span class="detail-category">${escapeHtml(product.category)}</span>
+            </div>
             <h1>${escapeHtml(product.name)}</h1>
             <div class="detail-price-row">
               <span class="detail-price">${formatCurrency(product.price)}</span>
               ${renderStockBadge(product.stock)}
-              <span class="rating-pill">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/>
-                </svg>
+              <span class="rating-meta">
+                ${ICONS.star}
                 ${product.rating.toFixed(1)} (${product.reviewCount} reviews)
               </span>
             </div>
@@ -78,9 +81,9 @@
 
             <div class="purchase-controls">
               <div class="qty-stepper" aria-label="Quantity selector">
-                <button type="button" id="qty-dec" ${outOfStock ? 'disabled' : ''} aria-label="Decrease quantity">&minus;</button>
+                <button type="button" id="qty-dec" ${outOfStock ? 'disabled' : ''} aria-label="Decrease quantity">${ICONS.minus}</button>
                 <span id="qty-value">${outOfStock ? 0 : 1}</span>
-                <button type="button" id="qty-inc" ${outOfStock ? 'disabled' : ''} aria-label="Increase quantity">+</button>
+                <button type="button" id="qty-inc" ${outOfStock ? 'disabled' : ''} aria-label="Increase quantity">${ICONS.plus}</button>
               </div>
               <button type="button" id="btn-add-cart" class="btn btn-primary btn-lg" ${outOfStock ? 'disabled' : ''}>
                 ${outOfStock ? 'Out of stock' : 'Add to cart'}
@@ -90,12 +93,12 @@
               </button>
             </div>
 
-            <div class="form-notice" style="margin-bottom: 18px;">
-              Free standard shipping on orders over <strong>$120</strong>. Ships within 24 hours from Portland, OR.
+            <div class="shipping-note">
+              Free standard shipping on orders over $120.00. Dispatched within 24 hours from Portland, OR.
             </div>
 
             <div class="specs-block">
-              <h2>Technical Specifications</h2>
+              <h2>Specifications</h2>
               <div class="specs-list">${specsHtml}</div>
             </div>
           </div>
@@ -121,16 +124,16 @@
             selectedQty += 1;
             qtyValue.textContent = String(selectedQty);
           } else {
-            showToast(`Maximum available stock is ${product.stock}`, 'error');
+            showToast(`Only ${product.stock} in stock`, 'error');
           }
         });
 
         addBtn.addEventListener('click', async () => {
           addBtn.disabled = true;
-          addBtn.textContent = 'Adding...';
+          addBtn.textContent = 'Adding';
           try {
             await addToCart(product.id, selectedQty);
-            showToast(`Added ${selectedQty} × ${product.name} to cart`, 'success');
+            showToast(`Added ${selectedQty} × ${product.name}`, 'success');
           } catch (err) {
             showToast(err.message, 'error');
           } finally {
@@ -159,7 +162,7 @@
     } catch (err) {
       root.innerHTML = `
         <div class="empty-state">
-          <h2>Product not found</h2>
+          <h2>Object not found</h2>
           <p>${escapeHtml(err.message)}</p>
           <a href="/" class="btn btn-primary">Back to catalog</a>
         </div>

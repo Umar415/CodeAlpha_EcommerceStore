@@ -1,5 +1,6 @@
 (function () {
   const {
+    ICONS,
     injectChrome,
     getCart,
     updateCartQuantity,
@@ -30,27 +31,27 @@
     } catch (err) {
       root.innerHTML = `
         <div class="empty-state">
-          <h2>Could not load your cart</h2>
+          <h2>Unable to load cart</h2>
           <p>${escapeHtml(err.message)}</p>
-          <a href="/" class="btn btn-primary">Return to shop</a>
+          <a href="/" class="btn btn-primary">Return to catalog</a>
         </div>
       `;
     }
   }
 
   function renderShippingMeter(summary) {
-    const pct = Math.min(100, Math.round((summary.subtotal / summary.freeShippingThreshold) * 100));
+    const ratio = Math.min(1, Math.max(0, summary.subtotal / summary.freeShippingThreshold));
     const message =
       summary.shipping === 0 && summary.subtotal > 0
-        ? 'You unlocked <strong>free standard shipping</strong> on this order.'
-        : `Add <strong>${formatCurrency(summary.freeShippingRemaining)}</strong> more to unlock free standard shipping (over ${formatCurrency(
+        ? 'Free standard shipping applies to this order'
+        : `Add <span class="mono">${formatCurrency(summary.freeShippingRemaining)}</span> more for free standard shipping over ${formatCurrency(
             summary.freeShippingThreshold
-          )}).`;
+          )}`;
     return `
       <div class="shipping-meter">
         <div>${message}</div>
         <div class="shipping-bar">
-          <div class="shipping-bar-fill" style="width: ${pct}%;"></div>
+          <div class="shipping-bar-fill" style="transform: scaleX(${ratio.toFixed(3)});"></div>
         </div>
       </div>
     `;
@@ -60,15 +61,15 @@
     const { items, summary } = cart;
     subtitle.textContent =
       summary.itemCount === 0
-        ? 'Your cart is currently empty.'
-        : `${summary.itemCount} item${summary.itemCount === 1 ? '' : 's'} ready for checkout.`;
+        ? 'No items in cart'
+        : `${summary.itemCount} item${summary.itemCount === 1 ? '' : 's'} ready for checkout`;
 
     if (items.length === 0) {
       root.innerHTML = `
         <div class="empty-state">
-          <h2>Your shopping cart is empty</h2>
-          <p>Explore our catalog of curated workspace, audio, and everyday carry objects.</p>
-          <a href="/" class="btn btn-primary">Browse products</a>
+          <h2>Your cart is empty</h2>
+          <p>Browse audio, workspace, lighting, and carry objects in the catalog</p>
+          <a href="/" class="btn btn-primary">Browse catalog</a>
         </div>
       `;
       return;
@@ -93,9 +94,9 @@
               </div>
               <div class="cart-item-actions">
                 <div class="qty-stepper">
-                  <button type="button" data-action="dec" data-id="${item.productId}" aria-label="Decrease quantity">&minus;</button>
+                  <button type="button" data-action="dec" data-id="${item.productId}" aria-label="Decrease quantity">${ICONS.minus}</button>
                   <span>${item.quantity}</span>
-                  <button type="button" data-action="inc" data-id="${item.productId}" ${item.quantity >= item.stock ? 'disabled' : ''} aria-label="Increase quantity">+</button>
+                  <button type="button" data-action="inc" data-id="${item.productId}" ${item.quantity >= item.stock ? 'disabled' : ''} aria-label="Increase quantity">${ICONS.plus}</button>
                 </div>
                 <button type="button" class="btn btn-danger-ghost btn-sm" data-action="remove" data-id="${item.productId}">
                   Remove
@@ -111,7 +112,7 @@
     const checkoutPanelHtml = isSignedIn
       ? `
         <div class="panel">
-          <h2 class="panel-title">Shipping &amp; Payment</h2>
+          <h2 class="panel-title">Shipping &amp; payment</h2>
           <div id="checkout-error" class="form-error" style="display:none;"></div>
           <form id="checkout-form" class="form-grid">
             <div class="form-group">
@@ -146,7 +147,7 @@
                 <option value="Apple Pay">Apple Pay (Demo)</option>
               </select>
             </div>
-            <div class="form-group full" style="margin-top:6px;">
+            <div class="form-group full" style="margin-top:4px;">
               <button type="submit" id="place-order-btn" class="btn btn-accent btn-lg btn-block">
                 Place order &mdash; ${formatCurrency(summary.total)}
               </button>
@@ -156,13 +157,12 @@
       `
       : `
         <div class="panel">
-          <h2 class="panel-title">Ready to checkout?</h2>
-          <p style="margin:0 0 16px; color: var(--ink-secondary); font-size:0.92rem;">
-            Sign in or create an account to save your cart to your profile and place your order.
-            Your guest cart items will sync automatically.
+          <h2 class="panel-title">Checkout</h2>
+          <p style="margin:0 0 16px; color: var(--text-secondary); font-size:14px;">
+            Sign in or create an account to save this cart and place your order. Guest items sync automatically.
           </p>
           <button type="button" id="btn-checkout-signin" class="btn btn-accent btn-lg btn-block">
-            Sign in to complete checkout
+            Sign in to checkout
           </button>
         </div>
       `;
@@ -172,7 +172,7 @@
         <div>
           <div class="panel">
             <h2 class="panel-title">
-              <span>Cart items (${summary.itemCount})</span>
+              <span>Cart items <span class="mono" style="color:var(--text-muted); font-size:13px; margin-left:4px;">${summary.itemCount}</span></span>
               <a href="/" class="btn btn-ghost btn-sm">Continue shopping</a>
             </h2>
             ${renderShippingMeter(summary)}
@@ -182,7 +182,7 @@
 
         <div>
           <div class="panel">
-            <h2 class="panel-title">Order Summary</h2>
+            <h2 class="panel-title">Order summary</h2>
             <div class="summary-rows">
               <div class="summary-row">
                 <span>Subtotal</span>
@@ -190,7 +190,7 @@
               </div>
               <div class="summary-row">
                 <span>Shipping</span>
-                <span class="mono">${summary.shipping === 0 ? 'Free' : formatCurrency(summary.shipping)}</span>
+                <span class="mono">${summary.shipping === 0 ? '$0.00' : formatCurrency(summary.shipping)}</span>
               </div>
               <div class="summary-row">
                 <span>Estimated tax (8%)</span>
@@ -245,7 +245,7 @@
         const id = Number(btn.dataset.id);
         try {
           currentCart = await removeFromCart(id);
-          showToast('Item removed from cart');
+          showToast('Removed from cart');
           renderCart(currentCart);
         } catch (err) {
           showToast(err.message, 'error');
@@ -270,7 +270,7 @@
         const submitBtn = document.getElementById('place-order-btn');
         errBox.style.display = 'none';
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Processing order...';
+        submitBtn.textContent = 'Processing order';
 
         const payload = {
           shippingName: document.getElementById('ship-name').value.trim(),
@@ -288,7 +288,7 @@
             body: JSON.stringify(payload),
           });
           setCartBadge(0);
-          showToast(`Order ${order.orderNumber} confirmed!`, 'success');
+          showToast(`Order ${order.orderNumber} confirmed`, 'success');
           renderConfirmation(order);
         } catch (err) {
           errBox.textContent = err.message;
@@ -308,10 +308,10 @@
           <div class="order-item-row">
             <img src="${escapeHtml(item.productImage)}" alt="${escapeHtml(item.productName)}" />
             <div class="order-item-info">
-              <strong>${escapeHtml(item.productName)}</strong>
+              <div style="font-weight:500;">${escapeHtml(item.productName)}</div>
               <div class="order-item-sub">Qty ${item.quantity} &times; ${formatCurrency(item.unitPrice)}</div>
             </div>
-            <div class="price" style="font-size:0.94rem;">${formatCurrency(item.lineTotal)}</div>
+            <div class="price">${formatCurrency(item.lineTotal)}</div>
           </div>
         `
       )
@@ -320,37 +320,33 @@
     root.innerHTML = `
       <div class="confirmation-card">
         <div class="confirmation-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
+          ${ICONS.check}
         </div>
         <h1>Order confirmed</h1>
-        <p style="margin:0 0 22px; color: var(--ink-secondary);">
-          Thank you, <strong>${escapeHtml(order.shippingName)}</strong>. Your order
-          <span class="order-number">${escapeHtml(order.orderNumber)}</span> has been placed on ${formatDate(
-      order.createdAt
-    )}.
+        <p style="margin:0 0 20px; color: var(--text-secondary);">
+          Order <span class="order-number">${escapeHtml(order.orderNumber)}</span> placed for ${escapeHtml(
+      order.shippingName
+    )} on ${formatDate(order.createdAt)}.
         </p>
 
         <div class="form-notice">
-          <strong>Shipping to:</strong>
-          ${escapeHtml(order.shippingAddress)}, ${escapeHtml(order.shippingCity)} ${escapeHtml(
+          <div>Shipping to: ${escapeHtml(order.shippingAddress)}, ${escapeHtml(order.shippingCity)} ${escapeHtml(
       order.shippingPostal
-    )}, ${escapeHtml(order.shippingCountry)}<br />
-          <strong>Payment:</strong> ${escapeHtml(order.paymentMethod)}
+    )}, ${escapeHtml(order.shippingCountry)}</div>
+          <div>Payment: ${escapeHtml(order.paymentMethod)}</div>
         </div>
 
-        <h2 style="font-size:1rem; margin: 20px 0 12px;">Items ordered</h2>
+        <h2 style="font-size:15px; font-weight:500; margin: 20px 0 12px;">Items ordered</h2>
         <div class="order-items-list">${itemsHtml}</div>
 
-        <div class="summary-rows" style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+        <div class="summary-rows" style="margin-top:20px; padding-top:16px; border-top:1px solid var(--hairline);">
           <div class="summary-row">
             <span>Subtotal</span>
             <span class="mono">${formatCurrency(order.subtotal)}</span>
           </div>
           <div class="summary-row">
             <span>Shipping</span>
-            <span class="mono">${order.shipping === 0 ? 'Free' : formatCurrency(order.shipping)}</span>
+            <span class="mono">${order.shipping === 0 ? '$0.00' : formatCurrency(order.shipping)}</span>
           </div>
           <div class="summary-row">
             <span>Tax</span>
@@ -362,7 +358,7 @@
           </div>
         </div>
 
-        <div style="display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;">
+        <div style="display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;">
           <a href="/account.html" class="btn btn-primary">View order history</a>
           <a href="/" class="btn btn-outline">Continue shopping</a>
         </div>

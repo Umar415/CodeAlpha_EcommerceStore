@@ -18,7 +18,6 @@
   const clearBtn = document.getElementById('clear-filters');
   const statCatalogCount = document.getElementById('stat-catalog-count');
 
-  // Allow deep-linking via URL query params (e.g. /?category=Audio)
   const params = new URLSearchParams(window.location.search);
   if (params.get('category')) state.category = params.get('category');
   if (params.get('search')) {
@@ -32,23 +31,25 @@
 
   function renderCategoryPills(categories) {
     const totalCount = categories.reduce((sum, c) => sum + c.count, 0);
-    statCatalogCount.textContent = String(totalCount);
+    if (statCatalogCount) {
+      statCatalogCount.textContent = `${totalCount} objects`;
+    }
 
-    const pills = [
-      `<button type="button" class="pill ${state.category === 'All' ? 'active' : ''}" data-category="All">All (${totalCount})</button>`,
+    const tabs = [
+      `<button type="button" class="filter-btn ${state.category === 'All' ? 'active' : ''}" data-category="All">All <span class="filter-count">${totalCount}</span></button>`,
       ...categories.map(
         (c) =>
-          `<button type="button" class="pill ${state.category === c.name ? 'active' : ''}" data-category="${escapeHtml(
+          `<button type="button" class="filter-btn ${state.category === c.name ? 'active' : ''}" data-category="${escapeHtml(
             c.name
-          )}">${escapeHtml(c.name)} (${c.count})</button>`
+          )}">${escapeHtml(c.name)} <span class="filter-count">${c.count}</span></button>`
       ),
     ];
-    pillsContainer.innerHTML = pills.join('');
+    pillsContainer.innerHTML = tabs.join('');
 
     pillsContainer.querySelectorAll('[data-category]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.category = btn.dataset.category;
-        pillsContainer.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+        pillsContainer.querySelectorAll('.filter-btn').forEach((p) => p.classList.remove('active'));
         btn.classList.add('active');
         loadProducts();
       });
@@ -73,14 +74,14 @@
 
       const count = data.products.length;
       resultsCount.textContent =
-        count === 1 ? 'Showing 1 product' : `Showing ${count} products`;
+        count === 1 ? '1 object' : `${count} objects`;
 
       if (count === 0) {
         grid.innerHTML = `
           <div class="empty-state" style="grid-column: 1 / -1;">
-            <h2>No matching products found</h2>
-            <p>Try clearing your search term or switching categories.</p>
-            <button type="button" class="btn btn-outline" id="empty-reset">Show all products</button>
+            <h2>No matching objects</h2>
+            <p>Clear your search query or choose another category</p>
+            <button type="button" class="btn btn-outline" id="empty-reset">Show all objects</button>
           </div>
         `;
         const emptyReset = document.getElementById('empty-reset');
@@ -93,7 +94,7 @@
     } catch (err) {
       grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
-          <h2>Unable to load products</h2>
+          <h2>Unable to load catalog</h2>
           <p>${escapeHtml(err.message)}</p>
         </div>
       `;
@@ -106,7 +107,7 @@
     state.sort = 'featured';
     searchInput.value = '';
     sortSelect.value = 'featured';
-    pillsContainer.querySelectorAll('.pill').forEach((p) => {
+    pillsContainer.querySelectorAll('.filter-btn').forEach((p) => {
       p.classList.toggle('active', p.dataset.category === 'All');
     });
     loadProducts();

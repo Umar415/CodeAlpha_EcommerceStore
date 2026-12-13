@@ -6,6 +6,16 @@
   const FLAT_SHIPPING_FEE = 12;
   const TAX_RATE = 0.08;
 
+  const ICONS = {
+    star: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    close: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+    minus: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>',
+    plus: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+    check: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    bag: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+    user: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  };
+
   function escapeHtml(str) {
     return String(str ?? '')
       .replace(/&/g, '&amp;')
@@ -17,6 +27,10 @@
 
   function formatCurrency(amount) {
     return `$${Number(amount || 0).toFixed(2)}`;
+  }
+
+  function formatCatalogIndex(id) {
+    return `No. ${String(Number(id) || 0).padStart(2, '0')}`;
   }
 
   function formatDate(dateString) {
@@ -122,7 +136,6 @@
     if (raw.length === 0) {
       return { items: [], summary: computeSummary([]) };
     }
-    // Hydrate guest cart items with live product prices & stock from backend
     const { products } = await apiRequest('/api/products');
     const byId = new Map(products.map((p) => [p.id, p]));
     const hydrated = [];
@@ -162,13 +175,13 @@
 
     const { product } = await apiRequest(`/api/products/${productId}`);
     if (product.stock <= 0) {
-      throw new Error(`${product.name} is currently out of stock.`);
+      throw new Error(`${product.name} is currently out of stock`);
     }
     const raw = getGuestCartRaw();
     const existing = raw.find((i) => Number(i.productId) === product.id);
     const nextQty = (existing ? existing.quantity : 0) + qty;
     if (nextQty > product.stock) {
-      throw new Error(`Only ${product.stock} unit(s) of ${product.name} available in stock.`);
+      throw new Error(`Only ${product.stock} in stock for ${product.name}`);
     }
     if (existing) {
       existing.quantity = nextQty;
@@ -198,7 +211,7 @@
     } else {
       const { product } = await apiRequest(`/api/products/${productId}`);
       if (qty > product.stock) {
-        throw new Error(`Only ${product.stock} unit(s) available.`);
+        throw new Error(`Only ${product.stock} in stock`);
       }
       const existing = raw.find((i) => Number(i.productId) === Number(productId));
       if (existing) {
@@ -256,19 +269,18 @@
     stack.appendChild(toast);
     setTimeout(() => {
       toast.style.opacity = '0';
-      toast.style.transition = 'opacity 0.2s ease';
       setTimeout(() => toast.remove(), 220);
     }, 3000);
   }
 
   function renderStockBadge(stock) {
     if (stock <= 0) {
-      return '<span class="stock-badge out-of-stock"><span class="stock-dot"></span>Out of stock</span>';
+      return '<span class="stock-status out-of-stock"><span class="stock-dot"></span>Out of stock</span>';
     }
     if (stock <= 5) {
-      return `<span class="stock-badge low-stock"><span class="stock-dot"></span>Only ${stock} left</span>`;
+      return `<span class="stock-status low-stock"><span class="stock-dot"></span>Only ${stock} left</span>`;
     }
-    return `<span class="stock-badge in-stock"><span class="stock-dot"></span>In stock (${stock})</span>`;
+    return `<span class="stock-status in-stock"><span class="stock-dot"></span>In stock · ${stock}</span>`;
   }
 
   function renderProductCard(product) {
@@ -278,22 +290,23 @@
       <article class="product-card">
         <a class="product-thumb" href="/product.html?id=${product.id}">
           <img src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.name)}" loading="lazy" />
-          ${renderStockBadge(product.stock)}
         </a>
         <div class="product-body">
           <div class="product-meta-top">
-            <span>${escapeHtml(product.category)}</span>
-            <span class="rating-pill" title="Customer rating">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/>
-              </svg>
-              ${product.rating.toFixed(1)} (${product.reviewCount})
-            </span>
+            <span class="catalog-index">${formatCatalogIndex(product.id)}</span>
+            <span class="product-category">${escapeHtml(product.category)}</span>
           </div>
           <h3 class="product-title">
             <a href="/product.html?id=${product.id}">${escapeHtml(product.name)}</a>
           </h3>
           <p class="product-desc">${escapeHtml(product.shortDescription)}</p>
+          <div class="product-status-row">
+            ${renderStockBadge(product.stock)}
+            <span class="rating-meta" title="Customer rating">
+              ${ICONS.star}
+              ${product.rating.toFixed(1)} (${product.reviewCount})
+            </span>
+          </div>
           <div class="product-footer">
             <span class="price">${formatCurrency(product.price)}</span>
             <button class="btn btn-primary btn-sm" data-quick-add="${product.id}" ${disabled}>
@@ -343,16 +356,26 @@
       headerHost.innerHTML = `
         <div class="container header-inner">
           <a href="/" class="brand">
-            <span class="brand-mark">K</span>
+            <span class="brand-glyph" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="1.5" y="1.5" width="13" height="13" rx="2.5"></rect>
+                <line x1="6" y1="4.5" x2="6" y2="11.5"></line>
+                <line x1="6" y1="8" x2="10.5" y2="4.5"></line>
+                <line x1="7.5" y1="7" x2="10.5" y2="11.5"></line>
+              </svg>
+            </span>
             <span>Kova Goods</span>
-            <span class="brand-tag">/ Objects for Work</span>
+            <span class="brand-meta">Portland</span>
           </a>
           <nav class="nav-links" aria-label="Primary navigation">
-            <a href="/" class="nav-link ${activePage === 'shop' ? 'active' : ''}">Shop</a>
+            <a href="/" class="nav-link ${activePage === 'shop' ? 'active' : ''}">Catalog</a>
             <a href="/cart.html" class="nav-link ${activePage === 'cart' ? 'active' : ''}">
-              Cart <span id="nav-cart-badge" class="cart-badge empty">0</span>
+              ${ICONS.bag}
+              <span>Cart</span>
+              <span id="nav-cart-badge" class="nav-count empty">0</span>
             </a>
             <a href="/account.html" id="nav-auth-trigger" class="nav-link ${activePage === 'account' ? 'active' : ''}">
+              ${ICONS.user}
               <span id="nav-account-label">${user ? escapeHtml(user.name.split(' ')[0]) : 'Sign in'}</span>
             </a>
           </nav>
@@ -366,12 +389,12 @@
       footerHost.innerHTML = `
         <div class="container footer-inner">
           <div>
-            <strong>Kova Goods</strong> &mdash; Full-Stack E-commerce Store (Express + Node SQLite)
+            Kova Goods &mdash; Industrial hardware &amp; workspace catalog
           </div>
           <div class="footer-links">
             <a href="/">Catalog</a>
-            <a href="/cart.html">Cart &amp; Checkout</a>
-            <a href="/account.html">Account &amp; Orders</a>
+            <a href="/cart.html">Cart &amp; checkout</a>
+            <a href="/account.html">Account &amp; orders</a>
           </div>
         </div>
       `;
@@ -395,8 +418,10 @@
     modal.innerHTML = `
       <div class="modal-dialog">
         <div class="modal-header">
-          <h2 id="auth-modal-title">Sign in to Kova Goods</h2>
-          <button type="button" class="modal-close" id="auth-modal-close" aria-label="Close">&times;</button>
+          <h2 id="auth-modal-title">Sign in</h2>
+          <button type="button" class="modal-close" id="auth-modal-close" aria-label="Close">
+            ${ICONS.close}
+          </button>
         </div>
         <div class="tabs">
           <button type="button" class="tab-btn active" data-auth-tab="login">Sign in</button>
@@ -404,7 +429,7 @@
         </div>
         <div class="demo-box" id="modal-demo-box">
           <div class="demo-box-text">
-            <strong>Demo account:</strong> <code>demo@kovagoods.com</code> / <code>DemoPass123!</code>
+            Demo account: <code>demo@kovagoods.com</code> / <code>DemoPass123!</code>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="modal-fill-demo">Fill demo</button>
         </div>
@@ -451,13 +476,13 @@
         nameGroup.style.display = 'flex';
         nameInput.required = true;
         demoBox.style.display = 'none';
-        titleEl.textContent = 'Create your account';
+        titleEl.textContent = 'Create account';
         submitBtn.textContent = 'Create account';
       } else {
         nameGroup.style.display = 'none';
         nameInput.required = false;
         demoBox.style.display = 'flex';
-        titleEl.textContent = 'Sign in to Kova Goods';
+        titleEl.textContent = 'Sign in';
         submitBtn.textContent = 'Sign in';
       }
     }
@@ -495,7 +520,7 @@
         await syncGuestCartOnAuth();
         updateHeaderState();
         closeAuthModal();
-        showToast(`Welcome, ${res.user.name}!`, 'success');
+        showToast(`Signed in as ${res.user.name}`, 'success');
         if (typeof authModalCallback === 'function') {
           const cb = authModalCallback;
           authModalCallback = null;
@@ -527,7 +552,7 @@
         const productId = Number(btn.dataset.quickAdd);
         const originalText = btn.textContent;
         btn.disabled = true;
-        btn.textContent = 'Adding...';
+        btn.textContent = 'Adding';
         try {
           await addToCart(productId, 1);
           showToast('Added to cart', 'success');
@@ -546,8 +571,10 @@
   }
 
   window.Kova = {
+    ICONS,
     escapeHtml,
     formatCurrency,
+    formatCatalogIndex,
     formatDate,
     getToken,
     getUser,

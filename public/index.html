@@ -3,7 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kova Goods — Curated Hardware &amp; Workspace Store</title>
+    <title>Kova Goods — Machined Audio, Lighting, and Desk Objects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body>
@@ -12,63 +18,81 @@
     <main>
       <section class="hero">
         <div class="container hero-grid">
-          <div>
-            <div class="hero-eyebrow">Industrial Hardware &amp; Everyday Objects</div>
-            <h1>Tools built for quiet, focused work.</h1>
-            <p>
-              Thoughtfully machined audio gear, workspace essentials, lighting, and carry goods —
-              stocked and ready to ship with free delivery over $120.
+          <div class="hero-copy">
+            <span class="catalog-index">Studio catalog 2026</span>
+            <h1>Machined audio, lighting, and desk objects</h1>
+            <p class="hero-subhead">
+              Anodized aluminum, oiled walnut, and waxed canvas hardware stocked in Portland and
+              ready to ship
             </p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn btn-accent btn-lg">Browse catalog</a>
+              <a href="/product.html?id=1" class="hero-text-link">Inspect No. 01</a>
+            </div>
+            <div class="hero-facts">
+              <div>
+                <div class="hero-fact-val" id="stat-catalog-count">10 objects</div>
+                <div class="hero-fact-lbl">In stock catalog</div>
+              </div>
+              <div>
+                <div class="hero-fact-val">$120.00+</div>
+                <div class="hero-fact-lbl">Free standard shipping</div>
+              </div>
+              <div>
+                <div class="hero-fact-val">24 hours</div>
+                <div class="hero-fact-lbl">Dispatch from Portland</div>
+              </div>
+            </div>
           </div>
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <div class="hero-stat-value" id="stat-catalog-count">10</div>
-              <div class="hero-stat-label">Curated products</div>
+
+          <a href="/product.html?id=1" class="hero-plate" aria-label="View Aether Studio Headphones">
+            <div class="hero-plate-visual">
+              <img src="/assets/products/aether-headphones.svg" alt="Aether Studio Headphones" />
             </div>
-            <div class="hero-stat">
-              <div class="hero-stat-value">$120+</div>
-              <div class="hero-stat-label">Free shipping</div>
+            <div class="hero-plate-meta">
+              <div>
+                <div class="catalog-index" style="margin-bottom:4px;">No. 01</div>
+                <div class="hero-plate-title">Aether Studio Headphones</div>
+                <div class="hero-plate-spec">40mm beryllium drivers, anodized aluminum, 268g</div>
+              </div>
+              <div class="hero-plate-price">$249.00</div>
             </div>
-            <div class="hero-stat">
-              <div class="hero-stat-value">4.8&#9733;</div>
-              <div class="hero-stat-label">Avg customer rating</div>
-            </div>
-          </div>
+          </a>
         </div>
       </section>
 
-      <section class="catalog-section">
+      <section id="catalog" class="catalog-section">
         <div class="container">
           <div class="toolbar">
-            <div id="category-pills" class="category-pills" role="tablist" aria-label="Categories">
-              <button type="button" class="pill active" data-category="All">All products</button>
+            <div id="category-pills" class="category-tabs" role="tablist" aria-label="Categories">
+              <button type="button" class="filter-btn active" data-category="All">All objects</button>
             </div>
             <div class="toolbar-controls">
               <div class="search-wrap">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <path d="m21 21-4.3-4.3"></path>
                 </svg>
                 <input
                   id="search-input"
                   class="input"
                   type="search"
-                  placeholder="Search products..."
-                  aria-label="Search products"
+                  placeholder="Search"
+                  aria-label="Search catalog"
                 />
               </div>
               <select id="sort-select" class="select" aria-label="Sort products">
                 <option value="featured">Sort: Featured</option>
-                <option value="price_asc">Price: Low to High</option>
-                <option value="price_desc">Price: High to Low</option>
-                <option value="rating_desc">Highest Rated</option>
+                <option value="price_asc">Price: Low to high</option>
+                <option value="price_desc">Price: High to low</option>
+                <option value="rating_desc">Highest rated</option>
                 <option value="name_asc">Name: A to Z</option>
               </select>
             </div>
           </div>
 
           <div class="results-meta">
-            <span id="results-count">Loading catalog...</span>
+            <span id="results-count" class="mono">Loading</span>
             <button type="button" id="clear-filters" class="btn btn-ghost btn-sm" style="display:none;">
               Reset filters
             </button>

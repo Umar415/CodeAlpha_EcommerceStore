@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-label="Arc 3-in-1 Charge Dock">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f4f2ed"/>
-      <stop offset="100%" stop-color="#e8e4db"/>
+      <stop offset="0%" stop-color="#f3eee5"/>
+      <stop offset="100%" stop-color="#ebe4d8"/>
     </linearGradient>
     <linearGradient id="ceramic" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#fcfbf8"/>
@@ -37,7 +37,7 @@
   <g transform="translate(232, 166) rotate(-14)">
     <ellipse cx="0" cy="0" rx="68" ry="68" fill="#232220"/>
     <ellipse cx="0" cy="0" rx="60" ry="60" fill="url(#ceramic)"/>
-    <circle cx="0" cy="0" r="34" fill="none" stroke="#b84a27" stroke-width="3" stroke-dasharray="168 24"/>
-    <line x1="0" y1="36" x2="0" y2="48" stroke="#b84a27" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="34" fill="none" stroke="#a84220" stroke-width="3" stroke-dasharray="168 24"/>
+    <line x1="0" y1="36" x2="0" y2="48" stroke="#a84220" stroke-width="3" stroke-linecap="round"/>
   </g>
 </svg>

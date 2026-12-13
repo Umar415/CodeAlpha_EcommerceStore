@@ -42,11 +42,11 @@
 
     root.innerHTML = `
       <div class="auth-card panel">
-        <h1 style="margin:0 0 6px; font-size:1.5rem; letter-spacing:-0.02em;" id="auth-heading">
-          Sign in to your account
+        <h1 style="margin:0 0 8px; font-family:var(--font-display); font-size:28px; line-height:32px; font-weight:400;" id="auth-heading">
+          Sign in
         </h1>
-        <p style="margin:0 0 20px; color:var(--ink-secondary); font-size:0.92rem;" id="auth-sub">
-          Access your saved cart, profile, and complete order history.
+        <p style="margin:0 0 20px; color:var(--text-secondary); font-size:14px;" id="auth-sub">
+          Access your saved cart, profile, and order history
         </p>
 
         <div class="tabs">
@@ -56,7 +56,7 @@
 
         <div class="demo-box" id="page-demo-box">
           <div class="demo-box-text">
-            <strong>Demo login:</strong> <code>demo@kovagoods.com</code> / <code>DemoPass123!</code>
+            Demo account: <code>demo@kovagoods.com</code> / <code>DemoPass123!</code>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="page-fill-demo">Fill demo</button>
         </div>
@@ -101,13 +101,13 @@
         b.classList.toggle('active', b.dataset.pageTab === mode);
       });
       if (mode === 'register') {
-        heading.textContent = 'Create your account';
+        heading.textContent = 'Create account';
         nameGroup.style.display = 'flex';
         nameInput.required = true;
         demoBox.style.display = 'none';
         submitBtn.textContent = 'Create account';
       } else {
-        heading.textContent = 'Sign in to your account';
+        heading.textContent = 'Sign in';
         nameGroup.style.display = 'none';
         nameInput.required = false;
         demoBox.style.display = 'flex';
@@ -174,8 +174,8 @@
         ? `
           <div class="empty-state">
             <h2>No orders yet</h2>
-            <p>Once you place an order, it will appear here with full itemized receipts.</p>
-            <a href="/" class="btn btn-primary">Start shopping</a>
+            <p>Completed orders appear here with itemized receipts</p>
+            <a href="/" class="btn btn-primary">Browse catalog</a>
           </div>
         `
         : orders
@@ -185,13 +185,13 @@
                   <div class="order-header">
                     <div>
                       <span class="order-number">${escapeHtml(order.orderNumber)}</span>
-                      <span style="color:var(--ink-muted); margin-left:10px;">
+                      <span style="color:var(--text-muted); margin-left:12px;">
                         ${formatDate(order.createdAt)}
                       </span>
                     </div>
-                    <div style="display:flex; align-items:center; gap:12px;">
-                      <span class="status-badge">${escapeHtml(order.status)}</span>
-                      <strong class="price" style="font-size:0.96rem;">${formatCurrency(order.total)}</strong>
+                    <div style="display:flex; align-items:center; gap:16px;">
+                      <span class="status-label"><span class="stock-dot" style="background:var(--positive-dot);"></span>${escapeHtml(order.status)}</span>
+                      <span class="price">${formatCurrency(order.total)}</span>
                     </div>
                   </div>
                   <div class="order-body">
@@ -202,14 +202,14 @@
                             <div class="order-item-row">
                               <img src="${escapeHtml(item.productImage)}" alt="${escapeHtml(item.productName)}" />
                               <div class="order-item-info">
-                                <a href="/product.html?id=${item.productId}" style="font-weight:600;">
+                                <a href="/product.html?id=${item.productId}" style="font-weight:500;">
                                   ${escapeHtml(item.productName)}
                                 </a>
                                 <div class="order-item-sub">
                                   Qty ${item.quantity} &times; ${formatCurrency(item.unitPrice)}
                                 </div>
                               </div>
-                              <div class="price" style="font-size:0.9rem;">${formatCurrency(item.lineTotal)}</div>
+                              <div class="price">${formatCurrency(item.lineTotal)}</div>
                             </div>
                           `
                         )
@@ -231,16 +231,16 @@
 
     root.innerHTML = `
       <div class="page-header">
-        <h1>Account &amp; Order History</h1>
-        <p>Manage your profile and review past purchases.</p>
+        <h1>Account &amp; order history</h1>
+        <p>Profile summary and past purchases</p>
       </div>
 
       <div class="account-layout">
         <aside class="panel">
           <div class="avatar-circle">${escapeHtml(initials)}</div>
-          <h2 style="margin:0 0 4px; font-size:1.2rem;">${escapeHtml(user.name)}</h2>
-          <div style="color:var(--ink-muted); font-size:0.88rem;">${escapeHtml(user.email)}</div>
-          <div style="color:var(--ink-muted); font-size:0.8rem; margin-top:4px;">
+          <h2 style="margin:0 0 4px; font-size:18px; line-height:24px; font-weight:500;">${escapeHtml(user.name)}</h2>
+          <div style="color:var(--text-secondary); font-size:14px;">${escapeHtml(user.email)}</div>
+          <div style="color:var(--text-muted); font-size:12px; margin-top:4px;">
             Member since ${formatDate(user.createdAt)}
           </div>
 
@@ -256,15 +256,15 @@
           </div>
 
           <div style="display:grid; gap:8px;">
-            <a href="/cart.html" class="btn btn-outline btn-block">Go to cart</a>
+            <a href="/cart.html" class="btn btn-outline btn-block">View cart</a>
             <button type="button" id="btn-logout" class="btn btn-danger-ghost btn-block">Sign out</button>
           </div>
         </aside>
 
         <section class="panel">
           <h2 class="panel-title">
-            <span>Order History (${orders.length})</span>
-            <a href="/" class="btn btn-ghost btn-sm">Shop catalog</a>
+            <span>Order history <span class="mono" style="color:var(--text-muted); font-size:13px; margin-left:4px;">${orders.length}</span></span>
+            <a href="/" class="btn btn-ghost btn-sm">Browse catalog</a>
           </h2>
           ${ordersHtml}
         </section>

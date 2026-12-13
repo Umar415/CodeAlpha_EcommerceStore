@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-label="Kova Tactile 75 Keyboard">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f4f2ed"/>
-      <stop offset="100%" stop-color="#e8e4db"/>
+      <stop offset="0%" stop-color="#f3eee5"/>
+      <stop offset="100%" stop-color="#ebe4d8"/>
     </linearGradient>
     <linearGradient id="case" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#2e2d2b"/>
@@ -23,7 +23,7 @@
   <rect x="74" y="150" width="452" height="190" rx="14" fill="url(#case)"/>
   <rect x="86" y="162" width="428" height="166" rx="8" fill="#121211"/>
   <!-- Row 1: Esc (accent), Function keys, Brass Knob -->
-  <rect x="94" y="170" width="24" height="22" rx="4" fill="#b84a27"/>
+  <rect x="94" y="170" width="24" height="22" rx="4" fill="#a84220"/>
   <g fill="#d9d5cc">
     <rect x="128" y="170" width="24" height="22" rx="4"/>
     <rect x="156" y="170" width="24" height="22" rx="4"/>
@@ -86,7 +86,7 @@
     <rect x="366" y="252" width="24" height="22" rx="4"/>
     <rect x="394" y="252" width="24" height="22" rx="4"/>
   </g>
-  <rect x="422" y="252" width="52" height="22" rx="4" fill="#b84a27"/>
+  <rect x="422" y="252" width="52" height="22" rx="4" fill="#a84220"/>
   <rect x="480" y="252" width="24" height="22" rx="4" fill="#c9c4ba"/>
   <!-- Row 5: Shift row -->
   <rect x="94" y="278" width="56" height="22" rx="4" fill="#c9c4ba"/>

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-label="Pulse Field Portable Speaker">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f4f2ed"/>
-      <stop offset="100%" stop-color="#e8e4db"/>
+      <stop offset="0%" stop-color="#f3eee5"/>
+      <stop offset="100%" stop-color="#ebe4d8"/>
     </linearGradient>
     <linearGradient id="chassis" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#d8d6d0"/>
@@ -20,11 +20,11 @@
   <rect width="600" height="480" fill="url(#bg)"/>
   <ellipse cx="300" cy="356" rx="195" ry="20" fill="url(#shadow)"/>
   <!-- Top handle strap -->
-  <rect x="448" y="136" width="24" height="36" rx="12" fill="none" stroke="#b84a27" stroke-width="7"/>
+  <rect x="448" y="136" width="24" height="36" rx="12" fill="none" stroke="#a84220" stroke-width="7"/>
   <!-- Top control buttons -->
   <rect x="170" y="150" width="28" height="8" rx="3" fill="#2a2927"/>
   <rect x="208" y="150" width="28" height="8" rx="3" fill="#2a2927"/>
-  <rect x="246" y="150" width="28" height="8" rx="3" fill="#b84a27"/>
+  <rect x="246" y="150" width="28" height="8" rx="3" fill="#a84220"/>
   <!-- Main body -->
   <rect x="120" y="158" width="360" height="190" rx="22" fill="url(#chassis)" stroke="#9a968e" stroke-width="2"/>
   <!-- Recessed face -->
@@ -34,7 +34,7 @@
   <!-- Right rotary control panel -->
   <circle cx="404" cy="240" r="36" fill="#242321"/>
   <circle cx="404" cy="240" r="28" fill="#353431" stroke="#4a4844" stroke-width="2"/>
-  <line x1="404" y1="240" x2="420" y2="224" stroke="#b84a27" stroke-width="4" stroke-linecap="round"/>
+  <line x1="404" y1="240" x2="420" y2="224" stroke="#a84220" stroke-width="4" stroke-linecap="round"/>
   <!-- Status LEDs -->
   <circle cx="386" cy="298" r="3.5" fill="#1e5c42"/>
   <circle cx="404" cy="298" r="3.5" fill="#8f8b82"/>
